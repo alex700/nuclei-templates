@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "template_id": "rabbitmq-oauth2-token-proxy-bypass",
+  "template_path": "template.yaml",
+  "template_sha256": "7ec6c3364a4c8e49a36531459fdc92ade3234073c03471ada91fafdb32986224",
+  "upstream_repository": "https://github.com/projectdiscovery/nuclei-templates",
+  "upstream_revision": "11bd5c87428fcde68520b3d3fa171912781a89f2",
+  "sources": [
+    {
+      "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm"
+    },
+    {
+      "url": "https://github.com/rabbitmq/rabbitmq-server/pull/17937"
+    },
+    {
+      "url": "https://recontablet.com/admin/alerts/3b978998-2a90-4924-bd71-0780091f9748"
+    }
+  ],
+  "nuclei_image": "projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb",
+  "nuclei_version": "v3.11.1",
+  "target_images": {
+    "vulnerable": "rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c",
+    "vulnerable_spaced": "rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c",
+    "patched": "rabbitmq:4.4.1-management@sha256:1c70aa901955dff9c3c86975cf77a9498a6e3448336a2e049dde888b44f9b977",
+    "oauth_disabled": "rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c"
+  },
+  "architecture": "linux/arm64 Docker on Apple arm64 host",
+  "validation_status": "passed_for_conditional_forwarding_detector",
+  "evidence_level": "actual RabbitMQ products with a controlled identity provider",
+  "tests": [
+    {
+      "name": "vulnerable",
+      "target_version": "4.4.0",
+      "evidence_level": "actual product",
+      "expected": 1,
+      "observed": 1,
+      "evidence_path": "evidence/d71670efdbc5"
+    },
+    {
+      "name": "vulnerable_spaced",
+      "target_version": "4.4.0",
+      "evidence_level": "actual product",
+      "expected": 1,
+      "observed": 1,
+      "evidence_path": "evidence/d71670efdbc5"
+    },
+    {
+      "name": "patched",
+      "target_version": "4.4.1",
+      "evidence_level": "actual product",
+      "expected": 0,
+      "observed": 0,
+      "evidence_path": "evidence/d71670efdbc5"
+    },
+    {
+      "name": "oauth_disabled",
+      "target_version": "4.4.0 without OAuth2",
+      "evidence_level": "actual product",
+      "expected": 0,
+      "observed": 0,
+      "evidence_path": "evidence/d71670efdbc5"
+    }
+  ],
+  "limitations": [
+    "Detects forbidden grant forwarding, not access-token minting or full takeover.",
+    "Requires an OAuth2 management token proxy and an identity provider returning HTTP 400 or 401 invalid_client for bogus credentials.",
+    "Other provider error formats can produce false negatives; negative output does not prove a fix.",
+    "Only RabbitMQ 4.4.0 and 4.4.1 were tested, not the 4.2 or 4.3 branches."
+  ],
+  "branch": "add/rabbitmq-oauth2-token-proxy-bypass",
+  "commit": "78bed937c87a2fa1fe51b147aad7bc2a9f798969",
+  "pr_url": null
+}

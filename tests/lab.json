@@ -1,0 +1,35 @@
+{
+  "template_id": "rabbitmq-oauth2-token-proxy-bypass",
+  "template_path": "template.yaml",
+  "compose_file": "lab/compose.yaml",
+  "scanner_service": "scanner",
+  "container_template": "/templates/template.yaml",
+  "target_services": ["oidc", "oidc-spaced", "vulnerable", "vulnerable_spaced", "patched", "oauth_disabled"],
+  "timeout_seconds": 180,
+  "tests": [
+    {
+      "name": "vulnerable",
+      "target": "http://vulnerable:15672",
+      "min_matches": 1,
+      "max_matches": 1
+    },
+    {
+      "name": "vulnerable_spaced",
+      "target": "http://vulnerable_spaced:15672",
+      "min_matches": 1,
+      "max_matches": 1
+    },
+    {
+      "name": "patched",
+      "target": "http://patched:15672",
+      "min_matches": 0,
+      "max_matches": 0
+    },
+    {
+      "name": "oauth_disabled",
+      "target": "http://oauth_disabled:15672",
+      "min_matches": 0,
+      "max_matches": 0
+    }
+  ]
+}

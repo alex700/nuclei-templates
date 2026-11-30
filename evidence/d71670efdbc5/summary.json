@@ -1,0 +1,38 @@
+{
+  "template_sha256": "7ec6c3364a4c8e49a36531459fdc92ade3234073c03471ada91fafdb32986224",
+  "tests": [
+    {
+      "name": "vulnerable",
+      "observed_matches": 1,
+      "expected_min": 1,
+      "expected_max": 1
+    },
+    {
+      "name": "vulnerable_spaced",
+      "observed_matches": 1,
+      "expected_min": 1,
+      "expected_max": 1
+    },
+    {
+      "name": "patched",
+      "observed_matches": 0,
+      "expected_min": 0,
+      "expected_max": 0
+    },
+    {
+      "name": "oauth_disabled",
+      "observed_matches": 0,
+      "expected_min": 0,
+      "expected_max": 0
+    }
+  ],
+  "assertions_passed": true,
+  "provider_forwarded_requests": 4,
+  "provider_endpoint_counts": {
+    "/token": 2,
+    "/token-spaced": 2
+  },
+  "invalid_credentials_confirmed": true,
+  "cleanup_passed": true,
+  "lab_certificate_removed": true
+}

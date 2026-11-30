@@ -1,0 +1,101 @@
+services:
+  oidc:
+    image: python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+    command: ["python", "/lab/oidc_provider.py"]
+    volumes:
+      - ./oidc_provider.py:/lab/oidc_provider.py:ro
+      - ./certs:/lab/certs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://127.0.0.1:8443/health', context=ssl._create_unverified_context(), timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [lab]
+
+  oidc-spaced:
+    image: python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+    command: ["python", "/lab/oidc_provider.py"]
+    environment:
+      PUBLIC_HOST: oidc-spaced
+      ERROR_STYLE: spaced
+    volumes:
+      - ./oidc_provider.py:/lab/oidc_provider.py:ro
+      - ./certs:/lab/certs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://127.0.0.1:8443/health', context=ssl._create_unverified_context(), timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [lab]
+
+  vulnerable:
+    image: rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c
+    hostname: rabbit-vulnerable
+    volumes:
+      - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+      - ./certs/oidc.crt:/etc/rabbitmq/oidc-ca.crt:ro
+    depends_on:
+      oidc:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [lab]
+
+  patched:
+    image: rabbitmq:4.4.1-management@sha256:1c70aa901955dff9c3c86975cf77a9498a6e3448336a2e049dde888b44f9b977
+    hostname: rabbit-patched
+    volumes:
+      - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+      - ./certs/oidc.crt:/etc/rabbitmq/oidc-ca.crt:ro
+    depends_on:
+      oidc:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [lab]
+
+  vulnerable_spaced:
+    image: rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c
+    hostname: rabbit-vulnerable-spaced
+    volumes:
+      - ./rabbitmq_spaced.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+      - ./certs/oidc.crt:/etc/rabbitmq/oidc-ca.crt:ro
+    depends_on:
+      oidc-spaced:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [lab]
+
+  oauth_disabled:
+    image: rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c
+    hostname: rabbit-oauth-disabled
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [lab]
+
+  scanner:
+    image: projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb
+    entrypoint: ["nuclei"]
+    volumes:
+      - ../template.yaml:/templates/template.yaml:ro
+    networks: [lab]
+
+networks:
+  lab:
+    internal: true
