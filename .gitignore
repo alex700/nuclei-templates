@@ -1,0 +1,5 @@
+# Raw local scanner and application traces are generated during each run.
+evidence/*/
+!evidence/d71670efdbc5/
+evidence/d71670efdbc5/*
+!evidence/d71670efdbc5/summary.json

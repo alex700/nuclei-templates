@@ -8,4 +8,4 @@
 - [ReconTablet feed record](https://recontablet.com/admin/alerts/3b978998-2a90-4924-bd71-0780091f9748): discovery provenance.
 - Official ProjectDiscovery search on 2026-11-30: no exact GHSA or RabbitMQ token-proxy PR found. [PR #16932](https://github.com/projectdiscovery/nuclei-templates/pull/16932) concerns a different RabbitMQ OAuth client-secret disclosure.
 
-The management OAuth provider in the proposed local lab will be a controlled mock. It is not evidence that every real identity provider returns the same error body.
+The management OAuth providers in the completed local lab are controlled mocks that return two common `invalid_client` response styles. They do not establish that every real identity provider returns the same error body.
