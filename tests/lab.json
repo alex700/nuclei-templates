@@ -1,0 +1,29 @@
+{
+  "template_id": "apereo-cas-affected-version",
+  "template_path": "template.yaml",
+  "compose_file": "lab/compose.yaml",
+  "scanner_service": "scanner",
+  "container_template": "/templates/template.yaml",
+  "target_services": ["vulnerable", "patched", "unrelated"],
+  "timeout_seconds": 240,
+  "tests": [
+    {
+      "name": "affected_version_exposure",
+      "target": "http://vulnerable:8080",
+      "min_matches": 1,
+      "max_matches": 1
+    },
+    {
+      "name": "fixed_version_negative",
+      "target": "http://patched:8080",
+      "min_matches": 0,
+      "max_matches": 0
+    },
+    {
+      "name": "unrelated_product_negative",
+      "target": "http://unrelated:8080",
+      "min_matches": 0,
+      "max_matches": 0
+    }
+  ]
+}

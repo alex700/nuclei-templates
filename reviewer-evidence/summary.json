@@ -1,0 +1,36 @@
+{
+  "template_sha256": "27a3f8bc320c9387a1c12a653e9e0298a03969aad4bb7ac4b4027776f8e20b83",
+  "tests": [
+    {
+      "name": "affected_version_exposure",
+      "observed_matches": 1,
+      "expected_min": 1,
+      "expected_max": 1
+    },
+    {
+      "name": "fixed_version_negative",
+      "observed_matches": 0,
+      "expected_min": 0,
+      "expected_max": 0
+    },
+    {
+      "name": "unrelated_product_negative",
+      "observed_matches": 0,
+      "expected_min": 0,
+      "expected_max": 0
+    }
+  ],
+  "assertions_passed": true,
+  "cleanup_passed": true,
+  "command_exit_codes": {
+    "compose-config": 0,
+    "startup": 0,
+    "version": 0,
+    "validate": 0,
+    "test-affected_version_exposure": 0,
+    "test-fixed_version_negative": 0,
+    "test-unrelated_product_negative": 0,
+    "application-logs": 0,
+    "cleanup": 0
+  }
+}

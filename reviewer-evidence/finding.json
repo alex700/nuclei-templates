@@ -1,0 +1,8 @@
+{
+  "template_id": "apereo-cas-affected-version",
+  "matched_path": "/cas/login",
+  "observed_version": [
+    "7.3.8.2"
+  ],
+  "matcher_status": true
+}

@@ -1,0 +1,55 @@
+services:
+  scanner:
+    image: projectdiscovery/nuclei@sha256:e677842fb1f50f29747565ba274a1d35dcf8c684132a42b0cb406e71fccae9fc
+    volumes:
+      - ../template.yaml:/templates/template.yaml:ro
+    networks:
+      - cas_lab
+  unrelated:
+    image: python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8
+    command: ["python3", "/lab/control_server.py"]
+    volumes:
+      - ./control_server.py:/lab/control_server.py:ro
+    networks:
+      - cas_lab
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; assert urllib.request.urlopen('http://localhost:8080/cas/login', timeout=3).status == 200"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  vulnerable:
+    image: apereo/cas@sha256:c295afe050261ec3c356ecf51029fc8c2add8670572e27f67123ec5c40ac6b7b
+    command: ["--server.ssl.enabled=false", "--server.port=8080", "--cas.server.name=http://localhost:8080", "--cas.server.prefix=http://localhost:8080/cas"]
+    environment:
+      JVM_MEM_OPTS: -Xms256m -Xmx1536m
+    ports:
+      - 127.0.0.1:18082:8080
+    volumes:
+      - ./health.sh:/lab/health.sh:ro
+    networks:
+      - cas_lab
+    healthcheck:
+      test: ["CMD", "bash", "/lab/health.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+  patched:
+    image: apereo/cas@sha256:3ac05c10b4873470f33b345fda73957ecc8cb51a546a110b1ca30a9856f8eca9
+    command: ["--server.ssl.enabled=false", "--server.port=8080", "--cas.server.name=http://localhost:8080", "--cas.server.prefix=http://localhost:8080/cas"]
+    environment:
+      JVM_MEM_OPTS: -Xms256m -Xmx1536m
+    ports:
+      - 127.0.0.1:18083:8080
+    volumes:
+      - ./health.sh:/lab/health.sh:ro
+    networks:
+      - cas_lab
+    healthcheck:
+      test: ["CMD", "bash", "/lab/health.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+networks:
+  cas_lab: {}

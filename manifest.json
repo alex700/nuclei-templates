@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "template_id": "apereo-cas-affected-version",
+  "template_path": "template.yaml",
+  "template_sha256": "27a3f8bc320c9387a1c12a653e9e0298a03969aad4bb7ac4b4027776f8e20b83",
+  "upstream_repository": "https://github.com/projectdiscovery/nuclei-templates",
+  "upstream_revision": "117b09745605495e6caf6c14fcd683f838e0bc64",
+  "sources": [
+    {
+      "url": "https://apereo.github.io/2026/09/08/vuln/",
+      "revision": "published 2026-09-08"
+    },
+    {
+      "url": "https://github.com/apereo/cas/compare/v7.3.8.2...v7.3.8.3",
+      "revision": "tags v7.3.8.2 and v7.3.8.3"
+    },
+    {
+      "url": "https://github.com/thymeleaf/thymeleaf/security/advisories/GHSA-c9ph-gxww-7744",
+      "revision": "checked 2026-12-08"
+    },
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "revision": "published 2026-12-07"
+    }
+  ],
+  "nuclei_image": "projectdiscovery/nuclei@sha256:e677842fb1f50f29747565ba274a1d35dcf8c684132a42b0cb406e71fccae9fc",
+  "nuclei_version": "v3.11.0",
+  "target_images": {
+    "affected": "apereo/cas@sha256:c295afe050261ec3c356ecf51029fc8c2add8670572e27f67123ec5c40ac6b7b",
+    "fixed": "apereo/cas@sha256:3ac05c10b4873470f33b345fda73957ecc8cb51a546a110b1ca30a9856f8eca9",
+    "unrelated": "python@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8"
+  },
+  "architecture": "linux/arm64",
+  "validation_status": "passed for passive version exposure; blocked for behavioral SpEL proof",
+  "evidence_level": "actual-product",
+  "tests": [
+    {
+      "name": "affected_version_exposure",
+      "target_version": "7.3.8.2",
+      "evidence_level": "actual-product",
+      "expected": 1,
+      "observed": 1,
+      "evidence_path": "evidence/3193a6b50d48/affected_version_exposure.jsonl"
+    },
+    {
+      "name": "fixed_version_negative",
+      "target_version": "7.3.8.3",
+      "evidence_level": "actual-product",
+      "expected": 0,
+      "observed": 0,
+      "evidence_path": "evidence/3193a6b50d48/fixed_version_negative.jsonl"
+    },
+    {
+      "name": "unrelated_product_negative",
+      "target_version": "synthetic unrelated control",
+      "evidence_level": "synthetic",
+      "expected": 0,
+      "observed": 0,
+      "evidence_path": "evidence/3193a6b50d48/unrelated_product_negative.jsonl"
+    }
+  ],
+  "limitations": [
+    "No behavioral SpEL proof",
+    "Requires standard /cas/login route and visible default version footer",
+    "A private backport can retain an affected-looking version string"
+  ],
+  "branch": "add/apereo-cas-7-3-release-exposure",
+  "commit": "2981f3176ac",
+  "pr_url": null,
+  "reviewer_evidence": "reviewer-evidence/"
+}
