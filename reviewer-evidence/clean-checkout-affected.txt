@@ -1,0 +1,1 @@
+[apereo-cas-affected-version:observed_version] [http] [info] http://127.0.0.1:18082/cas/login ["7.3.8.2"]

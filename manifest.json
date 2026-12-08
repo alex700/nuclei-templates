@@ -65,7 +65,7 @@
     "A private backport can retain an affected-looking version string"
   ],
   "branch": "add/apereo-cas-7-3-release-exposure",
-  "commit": "2981f3176ac",
+  "commit": "2981f3176ac8b3934cd70744241e6c02a7216184",
   "pr_url": null,
   "reviewer_evidence": "reviewer-evidence/"
 }
